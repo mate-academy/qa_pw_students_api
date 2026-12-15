@@ -3,7 +3,7 @@ import { test } from '../../_fixtures/fixtures';
 let good;
 
 test.beforeEach(async ({ goodsAPI }) => {
-  const response = await goodsAPI.getAllGoods();
+  const response = await goodsAPI.getAll();
 
   await goodsAPI.assertSuccessResponseCode(response);
 
@@ -16,7 +16,7 @@ test('GET good by existing good Id', async ({ goodsAPI }) => {
   const goodId = good.id;
   const name = good.name;
   const color = good.color;
-  const response = await goodsAPI.getGoodById(goodId);
+  const response = await goodsAPI.getById(goodId);
 
   await goodsAPI.assertSuccessResponseCode(response);
   await goodsAPI.assertNameIsCorrect(response, name);

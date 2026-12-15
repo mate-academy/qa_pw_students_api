@@ -4,7 +4,10 @@ export function parseTestTreeHierarchy(fileName, logger) {
   const testFolder = 'tests/';
 
   const attributesCamelCase = fileName
-    .substring(fileName.indexOf(testFolder) + testFolder.length)
+    .replace(/\\/g, '/')
+    .substring(
+      fileName.replace(/\\/g, '/').indexOf(testFolder) + testFolder.length,
+    )
     .split('/');
 
   let attributes = attributesCamelCase.map(attribute =>
