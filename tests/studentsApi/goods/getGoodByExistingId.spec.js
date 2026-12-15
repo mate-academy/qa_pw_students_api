@@ -16,7 +16,7 @@ test('GET good by existing good Id', async ({ goodsAPI }) => {
   const goodId = good.id;
   const name = good.name;
   const color = good.color;
-  const response = await goodsAPI.getById(goodId);
+  const response = await goodsAPI.getGoodById(goodId);
 
   await goodsAPI.assertSuccessResponseCode(response);
   await goodsAPI.assertNameIsCorrect(response, name);
