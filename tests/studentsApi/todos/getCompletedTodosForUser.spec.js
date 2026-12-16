@@ -33,7 +33,7 @@ test.beforeEach(async ({ todosAPI }) => {
 });
 
 test('GET completed todos by existing userId', async ({ todosAPI }) => {
-  const response = await todosAPI.getTodosForUser(userId);
+  const response = await todosAPI.getTodosForUser(userId, true);
 
   await todosAPI.assertSuccessResponseCode(response, userId);
   await todosAPI.assertUserIdIsCorrect(response);

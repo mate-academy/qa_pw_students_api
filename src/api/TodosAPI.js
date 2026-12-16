@@ -9,7 +9,7 @@ export class TodosAPI extends BaseAPI {
     this._resourcePath = '/students-api/todos';
   }
 
-  async getTodosForUser(userId, completed = true) {
+  async getTodosForUser(userId, completed) {
     return await this.step(`GET ${this._entityName()} by id`, async () => {
       return await this.request.get(`${this.resourcePath()}`, {
         params: { userId, completed },
@@ -33,7 +33,6 @@ export class TodosAPI extends BaseAPI {
       `Assert the ${this._entityName()}' completed field in Response Body has correct value`,
       async () => {
         const body = await this.parseBody(response);
-        console.log('body', body);
         for (const todo of body) {
           expect(todo.completed).toEqual(completed);
         }

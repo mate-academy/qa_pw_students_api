@@ -30,7 +30,7 @@ test.beforeEach(async ({ todosAPI }) => {
 
   await todosAPI.assertSuccessResponseCode(response);
   const body = await todosAPI.parseBody(response);
-  userId = body.find(todo => todo.completed).userId;
+  userId = body.find(todo => !todo.completed).userId;
 });
 
 test('GET not completed todos by existing userId', async ({ todosAPI }) => {
