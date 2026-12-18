@@ -23,6 +23,20 @@ Test:
 4. Assert that the completed field in Response Body has correct value correct
 */
 
-test.beforeEach(async ({}) => {});
+let userId;
 
-test('GET completed todos by existing userId', async ({}) => {});
+test.beforeEach(async ({ todosAPI }) => {
+  const response = await todosAPI.getAll();
+
+  await todosAPI.assertSuccessResponseCode(response);
+  const body = await todosAPI.parseBody(response);
+  userId = body.find(todo => !todo.completed).userId;
+});
+
+test('GET not completed todos by existing userId', async ({ todosAPI }) => {
+  const response = await todosAPI.getTodosForUser(userId, false);
+
+  await todosAPI.assertSuccessResponseCode(response, userId);
+  await todosAPI.assertUserIdIsCorrect(response, userId);
+  await todosAPI.assertCompletedFieldIsCorrect(response, false);
+});

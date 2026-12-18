@@ -3,7 +3,7 @@ import { test } from '../../_fixtures/fixtures';
 let good;
 
 test.beforeEach(async ({ goodsAPI }) => {
-  const response = await goodsAPI.getAllGoods();
+  const response = await goodsAPI.getAll();
 
   await goodsAPI.assertSuccessResponseCode(response);
 
