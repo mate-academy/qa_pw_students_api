@@ -17,13 +17,13 @@ export class TodosAPI extends BaseAPI {
     });
   }
 
-  async assertUserIdIsCorrect(response, id) {
+  async assertUserIdIsCorrect(response, userId) {
     await this.step(
       `Assert the ${this._entityName()}' userId field in Response Body has correct value`,
       async () => {
         const body = await this.parseBody(response);
 
-        expect(body.id).toEqual(id);
+        expect(body.userId).toEqual(userId);
       },
     );
   }

@@ -37,6 +37,6 @@ test('GET not completed todos by existing userId', async ({ todosAPI }) => {
   const response = await todosAPI.getTodosForUser(userId, false);
 
   await todosAPI.assertSuccessResponseCode(response, userId);
-  await todosAPI.assertUserIdIsCorrect(response);
+  await todosAPI.assertUserIdIsCorrect(response, userId);
   await todosAPI.assertCompletedFieldIsCorrect(response, false);
 });

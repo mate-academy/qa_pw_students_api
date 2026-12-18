@@ -53,7 +53,7 @@ export class BaseAPI {
       if (Array.isArray(body)) {
         expect(body.length).toBeGreaterThan(0);
       } else {
-        expect(Object.keys(body)).toBeGreaterThan(0);
+        expect(Object.keys(body).length).toBeGreaterThan(0);
       }
     });
   }
