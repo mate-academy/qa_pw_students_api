@@ -1,4 +1,4 @@
-import { test } from '../../_fixtures/fixtures';
+import { test, expect } from '../../_fixtures/fixtures';
 
 /*
 Preconditions:

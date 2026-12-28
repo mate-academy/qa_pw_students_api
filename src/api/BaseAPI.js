@@ -23,7 +23,8 @@ export class BaseAPI {
     await this.step(`Assert response body is not empty`, async () => {
       const body = await this.parseBody(response);
 
-      expect(body).not.toBe([]);
+      expect(Array.isArray(body)).toBe(true);
+      expect(body.length).toBeGreaterThan(0);
     });
   }
 

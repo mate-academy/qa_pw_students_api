@@ -22,9 +22,13 @@ export class TodosAPI extends BaseAPI{
   }
 
   async findTodoByCompleted(response, completed) {
-    const body = await this.parseBody(response);
+    return await this.step(`Find the entry in the ${response}` 
+      + `where ${completed}` 
+      + `equals "true"`, async () => {
+      const body = await this.parseBody(response);
 
-    return body.find((todo) => todo.completed === completed);
+      return body.find((todo) => todo.completed === completed);
+    });
   }
 
   async assertUserIdIsCorrect(response, userId) {
